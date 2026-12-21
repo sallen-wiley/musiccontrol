@@ -28,12 +28,12 @@ class Plugin:
         return env
 
     def _sp_player_dbus(self, command, parameters):
-        return subprocess.Popen([
+        return subprocess.run([
             "dbus-send", "--print-reply", f"--dest={self.player}",
             MP_PATH, f"{MP_MEMB_PLAYER}.{command}"
         ] + (parameters.split() if parameters else []),
         stdout=subprocess.PIPE,
-        env=self._get_dbus_env(self), text=True).communicate()[0]
+        env=self._get_dbus_env(self), text=True, check=True).stdout
 
     def _sp_dbus(self, command, parameters):
         return subprocess.Popen([
