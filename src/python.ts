@@ -54,6 +54,10 @@ export function triggerSeek(amount: number): Promise<any> {
   return server!.callPluginMethod("sp_seek", { amount });
 }
 
+export function triggerSeekRelative(offsetUs: number): Promise<any> {
+  return server!.callPluginMethod("sp_seek_relative", { offset_us: offsetUs });
+}
+
 export function triggerSetPosition(
   position: number,
   trackid: string
