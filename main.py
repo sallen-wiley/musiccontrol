@@ -28,12 +28,12 @@ class Plugin:
         return env
 
     def _sp_player_dbus(self, command, parameters):
-        return subprocess.Popen([
+        return subprocess.run([
             "dbus-send", "--print-reply", f"--dest={self.player}",
             MP_PATH, f"{MP_MEMB_PLAYER}.{command}"
         ] + (parameters.split() if parameters else []),
         stdout=subprocess.PIPE,
-        env=self._get_dbus_env(self), text=True).communicate()[0]
+        env=self._get_dbus_env(self), text=True, check=True).stdout
 
     def _sp_dbus(self, command, parameters):
         return subprocess.Popen([
@@ -69,6 +69,18 @@ class Plugin:
 
     async def sp_seek(self, amount):
         return self._sp_player_dbus(self, "Seek", f"int64:{amount}")
+
+    async def sp_seek_relative(self, offset_us: int):
+        try:
+            if (await self.sp_can_seek(self)) != "true":
+                print(f"[MusicControl] Seek skipped: {self.player} reports CanSeek=false")
+                sys.stdout.flush()
+                return ""
+            return self._sp_player_dbus(self, "Seek", f"int64:{int(offset_us)}")
+        except Exception as e:
+            print(f"[MusicControl] Seek failed on {self.player}: {e}")
+            sys.stdout.flush()
+            return ""
 
     async def sp_set_position(self, position : int, trackid : str):
         return self._sp_player_dbus(self, "SetPosition", f"objpath:{trackid} int64:{position}")

@@ -8,6 +8,7 @@ import {
   musicControlButtonStyleFirst,
 } from "../styles/style";
 import { FaPlay, FaPause, FaFastForward, FaFastBackward } from "react-icons/fa";
+import { MdReplay30, MdForward30 } from "react-icons/md";
 
 export const MusicControls: VFC = () => {
   const { state, dispatch } = useStateContext();
@@ -39,6 +40,14 @@ export const MusicControls: VFC = () => {
     python.execute(python.triggerPlay());
   };
 
+  const onClickBack30 = () => {
+    python.execute(python.triggerSeekRelative(-30000000));
+  };
+
+  const onClickForward30 = () => {
+    python.execute(python.triggerSeekRelative(30000000));
+  };
+
   const onClickNext = () => {
     python.execute(python.triggerNext());
   };
@@ -66,12 +75,34 @@ export const MusicControls: VFC = () => {
       >
         <FaFastBackward style={{ marginTop: "-4px", display: "block" }} />
       </DialogButton>
+      <DialogButton
+        style={musicControlButtonStyle}
+        onClick={onClickBack30}
+        aria-label="Back 30 seconds"
+        {...{ title: "Back 30 seconds" }}
+      >
+        <MdReplay30
+          style={{ marginTop: "-4px", display: "block" }}
+          aria-hidden="true"
+        />
+      </DialogButton>
       <DialogButton style={musicControlButtonStyle} onClick={onClickPlayPause}>
         {state.currentTrackStatus == "Playing" ? (
           <FaPause style={{ marginTop: "-4px", display: "block" }} />
         ) : (
           <FaPlay style={{ marginTop: "-4px", display: "block" }} />
         )}
+      </DialogButton>
+      <DialogButton
+        style={musicControlButtonStyle}
+        onClick={onClickForward30}
+        aria-label="Forward 30 seconds"
+        {...{ title: "Forward 30 seconds" }}
+      >
+        <MdForward30
+          style={{ marginTop: "-4px", display: "block" }}
+          aria-hidden="true"
+        />
       </DialogButton>
       <DialogButton style={musicControlButtonStyle} onClick={onClickNext}>
         <FaFastForward style={{ marginTop: "-4px", display: "block" }} />
